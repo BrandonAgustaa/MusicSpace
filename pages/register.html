@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create account • MusicSpace</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body>
+
+  <div class="auth">
+    <div class="auth-card">
+
+      <a class="auth-brand" href="../index.html">
+        <div class="brand-badge"></div>
+        <div class="brand-title">MusicSpace</div>
+      </a>
+
+      <div class="auth-head">
+        <h1>Create account</h1>
+        <p>Join MusicSpace and build your library.</p>
+      </div>
+
+      <form class="auth-form">
+        <label class="field">
+          <span>Username</span>
+          <input class="input" type="text" placeholder="yourname" required>
+        </label>
+
+        <label class="field">
+          <span>Email</span>
+          <input class="input" type="email" placeholder="you@example.com" required>
+        </label>
+
+        <label class="field">
+          <span>Password</span>
+          <input class="input" type="password" placeholder="••••••••" required>
+        </label>
+
+        <label class="field">
+          <span>Confirm password</span>
+          <input class="input" type="password" placeholder="••••••••" required>
+        </label>
+
+        <button class="btn btn-primary auth-btn" type="submit">Create account</button>
+      </form>
+
+      <div class="auth-foot">
+        <span>Already have an account?</span>
+        <a class="link" href="login.html">Sign in</a>
+      </div>
+
+    </div>
+  </div>
+
+<script src="../js/auth.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.querySelector("form.auth-form") || document.querySelector("form");
+    if (!form) return;
+
+    // Ambil semua input dalam form (urut sesuai tampilan)
+    const inputs = form.querySelectorAll("input");
+
+    // Asumsi urutannya: 0=username, 1=email, 2=password, 3=confirm
+    const get = (i) => (inputs[i]?.value ?? "").trim();
+    const getRaw = (i) => (inputs[i]?.value ?? ""); // untuk password (tanpa trim)
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const username = get(0);
+      const email    = get(1);
+      const pass     = getRaw(2);
+      const confirm  = getRaw(3);
+
+      if (!username || !email || !pass || !confirm) {
+        alert("Semua field wajib diisi.");
+        return;
+      }
+
+      if (pass !== confirm) {
+        alert("Confirm password tidak sama.");
+        return;
+      }
+
+      const res = MusicSpaceAuth.register({
+        username,
+        email,
+        password: pass
+      });
+
+      if (!res.ok) {
+        alert(res.message);
+        return;
+      }
+
+      alert("Create account sukses! Silakan Sign in.");
+      window.location.href = "login.html";
+    });
+  });
+</script>
+
+</body>
+</html>

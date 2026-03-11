@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Account • MusicSpace</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body>
+
+  <div class="app">
+    <!-- Sidebar (copy dari page lain biar konsisten) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge"></div>
+        <div>
+          <div class="brand-title">MusicSpace</div>
+          <div class="brand-sub"></div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="chart.html">Charts</a>
+        <a href="playlists.html">Playlists</a>
+        <a href="albums.html">Albums</a>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <div class="content">
+
+        <!-- Topbar simple -->
+        <div class="topbar">
+          <div class="page-title">
+            <h2 style="margin:0;">Account</h2>
+            <span style="color: var(--muted2); font-size:12px;">Set up your profile</span>
+          </div>
+
+          <div class="top-actions">
+            <a class="btn" href="../index.html">Back</a>
+          </div>
+        </div>
+
+        <!-- Card -->
+        <section class="section">
+          <div class="account-card">
+
+            <div class="account-head">
+              <div class="account-avatar" id="accAvatar"></div>
+              <div>
+                <div class="account-name" id="accName">User</div>
+                <div class="account-sub" id="accEmail">email</div>
+              </div>
+            </div>
+
+            <div class="account-grid">
+
+            <!-- Display name (prefill dari user sekarang) -->
+            <label class="field">
+                <span>Display name</span>
+                <input class="input" id="displayName" type="text" placeholder="Your name">
+                <small class="field-hint">This name will appear across MusicSpace.</small>
+            </label>
+
+            <!-- Email (readonly, isi dari user login) -->
+            <label class="field">
+                <span>Email</span>
+                <input class="input" id="email" type="email" disabled>
+                <small class="field-hint">Email can’t be changed in this demo.</small>
+            </label>
+
+            <!-- DOB (3 kotak: YYYY MM DD) -->
+            <div class="field dob-field">
+                <span>Date of birth</span>
+                <div class="dob-grid">
+                <input class="input" id="dobYear"  type="text" inputmode="numeric" maxlength="4" placeholder="YYYY">
+                <input class="input" id="dobMonth" type="text" inputmode="numeric" maxlength="2" placeholder="MM">
+                <input class="input" id="dobDay"   type="text" inputmode="numeric" maxlength="2" placeholder="DD">
+                </div>
+                <small class="field-hint">Example: 2003 07 21</small>
+            </div>
+
+            <!-- Bio -->
+            <label class="field">
+                <span>Bio</span>
+                <textarea class="input" id="bio" rows="3" placeholder="A short bio (optional)"></textarea>
+            </label>
+
+            <!-- Plan: info + CTA -->
+            <div class="plan-card">
+                <div class="plan-top">
+                <div>
+                    <div class="plan-title">Plan</div>
+                    <div class="plan-sub">
+                    You are currently on <b id="planLabel">Free Plan</b>.
+                    </div>
+                </div>
+                <span class="plan-badge" id="planBadge">FREE</span>
+                </div>
+
+                <div class="plan-actions">
+                <a class="btn btn-primary" href="premium.html">Go Premium</a>
+                <button class="btn" type="button" id="btnCancelPremium" style="display:none;">Back to Free</button>
+                </div>
+
+                <div class="plan-hint">Premium is demo-only (saved locally).</div>
+            </div>
+
+            </div>
+
+            <div class="account-actions">
+              <button class="btn btn-primary" id="btnSave" type="button">Save changes</button>
+              <button class="btn danger" id="btnLogout" type="button">Log out</button>
+            </div>
+
+            <div class="account-hint">
+              Changes are saved locally (demo).
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/profile-dd.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const u = MusicSpaceAuth.getUser();
+
+      // kalau belum login, lempar ke login
+      if (!u) {
+        location.href = "login.html";
+        return;
+      }
+
+      // header display
+      const accName  = document.getElementById("accName");
+      const accEmail = document.getElementById("accEmail");
+      const avatar   = document.getElementById("accAvatar");
+
+      accName.textContent  = u.username || "User";
+      accEmail.textContent = u.email || "";
+
+      // form init
+      const displayName = document.getElementById("displayName");
+      const email       = document.getElementById("email");
+      const plan        = document.getElementById("plan");
+      const bio         = document.getElementById("bio");
+
+      displayName.value = u.username || "";
+      email.value       = u.email || "";
+      plan.value        = u.plan || "Free Plan";
+      bio.value         = u.bio || "";
+
+      // avatar initial (huruf pertama)
+      const initial = (u.username || "U").trim().charAt(0).toUpperCase();
+      avatar.textContent = initial;
+
+      // save
+      document.getElementById("btnSave").addEventListener("click", () => {
+        const newName = displayName.value.trim();
+        const newPlan = plan.value;
+        const newBio  = bio.value.trim();
+
+        if (!newName) {
+          alert("Display name wajib diisi.");
+          return;
+        }
+
+        MusicSpaceAuth.setUser({
+          ...u,
+          username: newName,
+          plan: newPlan,
+          bio: newBio
+        });
+
+        // refresh small UI preview
+        accName.textContent = newName;
+        avatar.textContent = newName.charAt(0).toUpperCase();
+
+        alert("Saved!");
+      });
+
+      // logout
+      document.getElementById("btnLogout").addEventListener("click", () => {
+        if (!confirm("Log out?")) return;
+        MusicSpaceAuth.clearUser();
+        location.href = "login.html";
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MusicSpace — Genre</title>
+
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+
+<body>
+  <!-- main content only (biar fokus genre page) -->
+  <main class="main">
+    <div class="layout">
+      <div class="content">
+
+        <!-- header -->
+        <div class="genre-head">
+          <div class="genre-badge" id="genreBadge">Genre</div>
+
+          <div class="genre-title-row">
+            <h1 class="genre-title" id="genreTitle">Workout</h1>
+
+            <div class="genre-actions">
+              <a class="btn btn-ghost" href="../index.html">← Back</a>
+            </div>
+          </div>
+
+          <p class="genre-sub" id="genreSub">
+            Artists & tracks curated for you
+          </p>
+        </div>
+
+        <!-- sections rendered here -->
+        <div id="genreWrap" class="genre-wrap"></div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/player.js"></script>
+  <script src="../js/genre.js"></script>
+</body>
+</html>

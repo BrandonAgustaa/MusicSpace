@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Premium • MusicSpace</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body>
+
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge"></div>
+        <div>
+          <div class="brand-title">MusicSpace</div>
+          <div class="brand-sub"></div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="chart.html">Charts</a>
+        <a href="playlists.html">Playlists</a>
+        <a href="albums.html">Albums</a>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <div class="content">
+
+        <div class="topbar">
+          <div class="search">
+            <span class="search-ico" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                <path d="M20 20L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <input placeholder="Search premium benefits..." />
+            <span class="search-divider" aria-hidden="true"></span>
+            <button class="filter-btn" title="Filter" aria-label="Filter">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M4 6H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4 12H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="9" cy="6" r="2" fill="currentColor"/>
+                <circle cx="15" cy="12" r="2" fill="currentColor"/>
+                <circle cx="8" cy="18" r="2" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="top-actions">
+            <a class="btn" href="../index.html">Back to Home</a>
+          </div>
+        </div>
+
+        <!-- Premium hero -->
+        <section class="prem-hero">
+          <div class="prem-hero-left">
+            <div class="prem-badge">Upgrade</div>
+            <h1>Go Premium</h1>
+            <p class="prem-sub">
+              More control, better audio, and a cleaner listening space. Pick a plan that fits you.
+            </p>
+
+            <div class="prem-points">
+              <div class="prem-point">
+                <div class="pp-dot"></div>
+                <div>
+                  <div class="pp-title">No ads</div>
+                  <div class="pp-sub">Enjoy uninterrupted sessions.</div>
+                </div>
+              </div>
+              <div class="prem-point">
+                <div class="pp-dot"></div>
+                <div>
+                  <div class="pp-title">Offline downloads</div>
+                  <div class="pp-sub">Take your playlists anywhere.</div>
+                </div>
+              </div>
+              <div class="prem-point">
+                <div class="pp-dot"></div>
+                <div>
+                  <div class="pp-title">Better quality</div>
+                  <div class="pp-sub">High quality audio & smoother streams.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prem-hero-right">
+            <div class="prem-mini-card">
+              <div class="pmc-top">
+                <div class="pmc-title">Current Plan</div>
+                <div class="pmc-chip" id="currentPlanText">Free Plan</div>
+              </div>
+              <div class="pmc-desc">
+                Upgrade anytime. This is a demo project (local storage).
+              </div>
+              <div class="pmc-actions">
+                <button class="btn btn-primary" id="btnScrollPlans">See plans</button>
+                <a class="btn" href="account.html">Manage account</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Plans -->
+        <section class="prem-section" id="plans">
+          <div class="section-title">
+            <h2>Choose your plan</h2>
+            <span>3 tiers • cancel anytime (demo)</span>
+          </div>
+
+          <div class="prem-grid">
+            <!-- Tier 1 -->
+            <div class="prem-card">
+              <div class="prem-card-head">
+                <div class="prem-name">Premium Mini</div>
+                <div class="prem-price">
+                  <span class="rp">Rp 19k</span><span class="per">/month</span>
+                </div>
+                <div class="prem-note">For focused listeners</div>
+              </div>
+
+              <ul class="prem-list">
+                <li><span class="tick">✓</span> Ad-free listening</li>
+                <li><span class="tick">✓</span> Unlimited skips</li>
+                <li><span class="tick">✓</span> High quality audio</li>
+                <li class="muted"><span class="tick">•</span> Offline downloads (limited)</li>
+              </ul>
+
+              <button class="btn prem-btn" data-plan="Premium Mini">Choose Mini</button>
+            </div>
+
+            <!-- Tier 2 (recommended) -->
+            <div class="prem-card featured">
+              <div class="prem-ribbon">Recommended</div>
+
+              <div class="prem-card-head">
+                <div class="prem-name">Premium Plus</div>
+                <div class="prem-price">
+                  <span class="rp">Rp 39k</span><span class="per">/month</span>
+                </div>
+                <div class="prem-note">Best balance for daily use</div>
+              </div>
+
+              <ul class="prem-list">
+                <li><span class="tick">✓</span> Everything in Mini</li>
+                <li><span class="tick">✓</span> Offline downloads</li>
+                <li><span class="tick">✓</span> Highest quality audio</li>
+                <li><span class="tick">✓</span> Smart queue & clean UI</li>
+              </ul>
+
+              <button class="btn btn-primary prem-btn" data-plan="Premium Plus">Go Plus</button>
+            </div>
+
+            <!-- Tier 3 -->
+            <div class="prem-card">
+              <div class="prem-card-head">
+                <div class="prem-name">Premium Family</div>
+                <div class="prem-price">
+                  <span class="rp">Rp 59k</span><span class="per">/month</span>
+                </div>
+                <div class="prem-note">Share with up to 5 accounts</div>
+              </div>
+
+              <ul class="prem-list">
+                <li><span class="tick">✓</span> Everything in Plus</li>
+                <li><span class="tick">✓</span> Up to 6 profiles</li>
+                <li><span class="tick">✓</span> Parental controls</li>
+                <li><span class="tick">✓</span> Shared playlists</li>
+              </ul>
+
+              <button class="btn prem-btn" data-plan="Premium Family">Choose Family</button>
+            </div>
+
+            <!-- Tier 4 (Lifetime) -->
+            <div class="prem-card lifetime featured">
+              <div class="prem-ribbon gold">BEST SELLER</div>
+
+              <div class="prem-card-head">
+                <div class="prem-name">Premium Lifetime</div>
+                <div class="prem-price">
+                  <span class="rp">Rp 300k</span>
+                  <span class="per">/one-time</span>
+                </div>
+                <div class="prem-note">
+                  Pay once. Enjoy forever.
+                </div>
+              </div>
+
+              <ul class="prem-list">
+                <li><span class="tick">✓</span> Everything in Plus</li>
+                <li><span class="tick">✓</span> Lifetime premium access</li>
+                <li><span class="tick">✓</span> Offline downloads</li>
+                <li><span class="tick">✓</span> Highest audio quality</li>
+                <li><span class="tick">✓</span> Exclusive future features</li>
+              </ul>
+
+              <button class="btn btn-primary prem-btn glow" data-plan="Premium Lifetime">
+                Get Lifetime Access
+              </button>
+            </div>
+          </div>
+
+          <div class="prem-footnote">
+            Prices are for UI mock only (no real payment).
+          </div>
+        </section>
+
+        <!-- Benefits -->
+        <section class="prem-section">
+          <div class="section-title">
+            <h2>Benefits</h2>
+            <span>What you get with premium</span>
+          </div>
+
+          <div class="benefit-grid">
+            <div class="benefit-card">
+              <div class="benefit-title">No ads</div>
+              <div class="benefit-sub">No interruptions while you’re in the zone.</div>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-title">Offline mode</div>
+              <div class="benefit-sub">Download mixes and play without internet.</div>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-title">Highest quality</div>
+              <div class="benefit-sub">Cleaner highs, tighter lows.</div>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-title">Unlimited skips</div>
+              <div class="benefit-sub">Skip freely with no limits.</div>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-title">Better personalization</div>
+              <div class="benefit-sub">Smarter recommendations & queue.</div>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-title">Priority support</div>
+              <div class="benefit-sub">Faster help (demo feature).</div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- scripts -->
+  <script src="../js/auth.js"></script>
+
+  <script>
+    // Demo: set plan locally & update current label
+    document.addEventListener("DOMContentLoaded", () => {
+      const u = (window.MusicSpaceAuth && MusicSpaceAuth.getUser) ? MusicSpaceAuth.getUser() : null;
+      const planText = document.getElementById("currentPlanText");
+      if (planText) planText.textContent = u?.plan || "Free Plan";
+
+      const btnScroll = document.getElementById("btnScrollPlans");
+      if (btnScroll) {
+        btnScroll.addEventListener("click", () => {
+          document.getElementById("plans")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+
+      document.querySelectorAll(".prem-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (!u) {
+            alert("Please sign in first (demo).");
+            location.href = "login.html";
+            return;
+          }
+
+          const chosen = btn.getAttribute("data-plan") || "Premium";
+          const next = { ...u, plan: chosen };
+          MusicSpaceAuth.setUser(next);
+
+          alert("Plan updated (demo): " + chosen);
+          if (planText) planText.textContent = chosen;
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
